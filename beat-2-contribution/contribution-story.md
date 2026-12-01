@@ -66,10 +66,9 @@ I merged my three voice-guide copies into one file, added Upstream rules for cla
 
 The installer added the hook as `python3 "C:\Users\..."`, and `python3` on my machine is the Microsoft Store stub, so the ship-gate would never have run; I changed the command to `python -X utf8` with a forward-slash path, the same fix as my voice guard. Writing the manifest showed that two of codex-lb's own checks, the full `ty check` and the full unit suite, fail on unchanged `main` on Windows because of `uvloop` and `fcntl`, so I moved them to the second table with the date and reason and used a `ty` run narrowed to my files plus CONTRIBUTING's focused-test command instead. The first run by hand passed all seven checks and every pr-precheck check, but pr-precheck noted that my AI line listed every task and that `plan.md` didn't record my switch from a stubbed session to the real test database. I fixed both, and the second run passed as well.
 
-**Unit 8: [one line on the tool work]**
+**Unit 8: Wrote my PR monitor playbook from codex-lb's real response times and answered CodeRabbit with it (2026-12-01)**
 
-[2-4 sentences: the PR-monitor and your playbook. What it read, what it
-drafted, what you did with the draft.]
+I set the nudge threshold at 21 quiet days after measuring five recent outside-contributor PRs, which waited 0.3, 4.2, 18.1, 18.8, and 44.5 days for a first maintainer response. The monitor's first full run read CodeRabbit's failed "Linked Issues" check and drafted a reply that declined to add the availability gauge and offered to switch `Fixes #2426` to `Refs #2426`. I didn't post it as drafted: CONTRIBUTING.md says partial cover must use `Refs`, so I made that change instead of offering it, rewrote the reply in my own words, and posted it through the voice guard. The guard also stopped my updated PR description once, for describing the known-limit check instead of pasting its output, so I pasted the output.
 
 ---
 
@@ -252,7 +251,11 @@ Scraped the branch with an empty and a populated pool and got the samples the pl
 
 **2026-12-01, pull request**
 
-Opened https://github.com/Soju06/codex-lb/pull/2765 through Claude Code. The voice guard passed the description, and the ship-gate ran in full again because my last pass had expired, then passed. CI is waiting for a maintainer to approve workflow runs for a first-time contributor.
+Opened https://github.com/Soju06/codex-lb/pull/2765 through Claude Code. The voice guard passed the description, and the ship-gate ran in full again because my last pass had expired, then passed. CI is waiting for a maintainer to approve workflow runs for a first-time contributor. Then I posted a short update on #2426 that links the PR, which keeps the promise in my claim to report back by Thursday: https://github.com/Soju06/codex-lb/issues/2426#issuecomment-7307196032
+
+**2026-12-01, review response**
+
+CodeRabbit's review failed the "Linked Issues" check because my PR said `Fixes #2426` while doing only half of the issue. My own pr-precheck had passed `repo-asks-met`, so this was a rule I'd missed: CONTRIBUTING.md says to use `Refs #N` for partial cover. I changed the description to `Refs #2426`, checked that GitHub no longer links the PR as closing the issue, and posted a reply through the voice guard.
 
 **Toolkit**
 
@@ -271,7 +274,8 @@ Opened https://github.com/Soju06/codex-lb/pull/2765 through Claude Code. The voi
 
 **Maintainer Feedback:**
 
-- 2026-12-01: none yet. GitHub shows the CI workflows as "action_required", which means a maintainer has to approve CI runs for a first-time contributor, and the CodeRabbit review is still pending.
+- 2026-12-01: CodeRabbit, the repo's automated reviewer, failed its "Linked Issues" pre-merge check. My PR said `Fixes #2426`, but #2426 also asks for an availability gauge, which the PR leaves out. No human maintainer has reviewed yet, and CI is waiting for a maintainer to approve workflow runs for a first-time contributor.
+- 2026-12-01: I changed the PR description to `Refs #2426` and said it's partial cover, as CONTRIBUTING.md asks, and replied in the thread that the owner's comment made the gauge optional and that I'll add it if they want it in this PR: https://github.com/Soju06/codex-lb/pull/2765#issuecomment-7307331086
 
 **Status:** Awaiting review
 
@@ -288,25 +292,23 @@ Opened https://github.com/Soju06/codex-lb/pull/2765 through Claude Code. The voi
 
 **Technical Skills Gained**
 
-[What you learned technically, named concretely.]
+I learned how a labeled Prometheus gauge gets its samples and how to test the value a scrape returns by reading it from the real registry with `REGISTRY.get_sample_value`, instead of trusting a fake gauge. I wrote my first OpenSpec change, with MUST requirements and scenarios, and found out that strict validation fails on a requirement over 500 characters. I also learned to run a real FastAPI service from source with uv, seed its SQLite database through the app's own models and encryption key, and scrape its metrics port. Reading `account_cache.py` taught me to trace what actually triggers a cache refresh (startup and `account_routing` bumps) and what doesn't (the load balancer's status writes), and to test that kind of claim live instead of trusting my reading.
 
 **Challenges Overcome**
 
-[What was hard and how you solved it; point at the real events, the
-Toolkit blocks above are full of them.]
+Windows caused most of the friction. `python3` is only a Microsoft Store stub, so both the voice guard and the ship-gate hooks had to call `python` instead. The repo's CLAUDE.md is a symlink that checks out as a 9-byte text file, and the full type check and unit suite fail on unchanged `main` because of Linux-only modules, so my manifest runs narrower checks and lists the full runs as dated exclusions. The voice guard couldn't post my claim until I logged the `claude` CLI back in. On the code side, the owner's "account-cache refresh" matched two classes, and I had to read both to find the one that loads the whole pool. Two of my own tools caught things I'd missed: plan-check flagged the owner's verification ask, which my scripts had cut off, and repro-check flagged a seed script I had described but not shown.
 
 **What I'd Do Differently Next Time**
 
-[Reflection on your process.]
+I'd start on time. I did units 5 to 8 weeks after their deadlines, and by then most issues on the course site were already claimed (19 of 85 were still free). I'd read every maintainer comment in full before planning, instead of through output my own scripts truncated. I'd check the repo's issue-linking rule as soon as a PR covers only part of an issue, and I'd add `Fixes` versus `Refs` to my pr-precheck's `repo-asks-met` check, since CodeRabbit caught it and my own tool didn't. I'd also set up WSL so I could run the repo's full test suite locally instead of leaving it to CI.
 
 ---
 
 ## Resources Used
 
-[What actually helped, not a reading list. List things this story
-already shows you using: the doc you followed to set the environment
-up, the thread that explained the bug, the person who answered you.
-One real entry beats ten plausible ones.]
-
-- [Link to documentation that helped]
-- [Discussion, issue, or post that helped]
+- codex-lb's [CONTRIBUTING.md](https://github.com/Soju06/codex-lb/blob/main/.github/CONTRIBUTING.md): the merge gates, the OpenSpec rule, the focused-test command my manifest uses, and the `Refs #N` rule for partial cover.
+- codex-lb's [AGENTS.md](https://github.com/Soju06/codex-lb/blob/main/AGENTS.md): it says OpenSpec is a hard gate for operator-contract changes and that bug fixes need tests at the failing product path.
+- The owner's comment on [#2426](https://github.com/Soju06/codex-lb/issues/2426), which named the account-cache refresh as the place to fix it and asked for verification through the `/metrics` scrape with an empty and a populated pool.
+- The existing OpenSpec change `openspec/changes/add-responses-terminal-delivery-trace/`, which I used as the model for my proposal and spec delta format.
+- `tests/unit/test_downstream_delivery.py` in codex-lb, where I found the `REGISTRY.get_sample_value` pattern for testing a real Prometheus metric.
+- CodeRabbit's review on [#2765](https://github.com/Soju06/codex-lb/pull/2765), which caught the `Fixes` versus `Refs` problem.
