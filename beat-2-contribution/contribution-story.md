@@ -276,6 +276,7 @@ CodeRabbit's review failed the "Linked Issues" check because my PR said `Fixes #
 
 - 2026-12-01: CodeRabbit, the repo's automated reviewer, failed its "Linked Issues" pre-merge check. My PR said `Fixes #2426`, but #2426 also asks for an availability gauge, which the PR leaves out. No human maintainer has reviewed yet, and CI is waiting for a maintainer to approve workflow runs for a first-time contributor.
 - 2026-12-01: I changed the PR description to `Refs #2426` and said it's partial cover, as CONTRIBUTING.md asks, and replied in the thread that the owner's comment made the gauge optional and that I'll add it if they want it in this PR: https://github.com/Soju06/codex-lb/pull/2765#issuecomment-7307331086
+- 2026-12-02: Komzpa, a maintainer, approved the CI runs. They failed on a Postgres test that `main` itself had broken and on the contributors-list check. He then pushed two commits to my branch: a merge of `main` with the Postgres fix (90202b66) and one adding me to the contributors list for code, test, and docs (f5fed479). CI is re-running on the new head.
 
 **Status:** Awaiting review
 
