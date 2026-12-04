@@ -279,7 +279,7 @@ CodeRabbit's review failed the "Linked Issues" check because my PR said `Fixes #
 - 2026-12-02: Komzpa, a maintainer, approved the CI runs. They failed on a Postgres test that `main` itself had broken and on the contributors-list check. He then pushed two commits to my branch: a merge of `main` with the Postgres fix (90202b66) and one adding me to the contributors list for code, test, and docs (f5fed479). CI is re-running on the new head.
 - 2026-12-04: A new contributor entry on `main` conflicted with mine in the contributors list. I merged `main` into my branch, kept both entries, and pushed. Komzpa then merged the PR into `main` as one squash commit (a28e25b0) after all CI checks passed. The fix is in the v1.25.0-beta.10 release PR, and #2426 stays open because the availability gauge is still unsolved.
 
-**Status:** Awaiting review
+**Status:** Merged
 
 **Toolkit**
 
